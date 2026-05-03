@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Police Boss Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.5.0/css/pro.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div id="notify-root" class="notify-root" style="display:none;"></div>
+
+<div class="boss-container" style="display:none;">
+    <div class="boss-wrapper">
+        <div class="boss-esc" id="boss-close">
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+
+        <div class="boss-header">
+            <div class="boss-title">
+                <div class="boss-dot"></div>
+                <div class="boss-title-text">
+                    <span class="boss-main">Police Employees</span>
+                    <span class="boss-sub">Online &amp; offline staff management</span>
+                </div>
+            </div>
+            <div class="boss-header-right">
+                <div class="boss-header-box">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                    <span id="boss-balance">0$</span>
+                </div>
+                <div class="boss-header-box">
+                    <i class="fa-solid fa-users"></i>
+                    <span id="boss-employees-count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-main-view">
+            <div class="boss-content">
+                <div class="boss-left">
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">
+                                <i class="fa-solid fa-user-plus"></i> Hire player
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <label>Server ID</label>
+                            <input id="hire-id" type="number" placeholder="1">
+
+                            <label>Rank</label>
+                            <select id="hire-rank"></select>
+
+                            <button id="btn-hire" class="btn btn-main">
+                                <i class="fa-solid fa-check"></i> Hire
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">
+                                <i class="fa-solid fa-bell"></i> Send notification
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <label>Server ID</label>
+                            <input id="note-id" type="number" placeholder="1">
+
+                            <label>Message</label>
+                            <input id="note-text" type="text" placeholder="Type your message">
+
+                            <button id="btn-sendnote" class="btn btn-main">
+                                <i class="fa-solid fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">
+                                <i class="fa-solid fa-sack-dollar"></i> Budget
+                            </span>
+                        </div>
+                        <div class="card-body budget-body">
+                            <div class="budget-row">
+                                <div>
+                                    <label>Deposit</label>
+                                    <input id="budget-deposit" type="number" placeholder="Amount">
+                                </div>
+                                <button id="btn-deposit" class="btn btn-main">
+                                    <i class="fa-solid fa-circle-arrow-up"></i>
+                                </button>
+                            </div>
+
+                            <div class="budget-row">
+                                <div>
+                                    <label>Withdraw</label>
+                                    <input id="budget-withdraw" type="number" placeholder="Amount">
+                                </div>
+                                <button id="btn-withdraw" class="btn btn-alt">
+                                    <i class="fa-solid fa-circle-arrow-down"></i>
+                                </button>
+                            </div>
+
+                            <button id="btn-refresh" class="btn btn-ghost">
+                                <i class="fa-solid fa-rotate"></i> Refresh data
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="boss-right">
+                    <div class="card card-emps">
+                        <div class="card-header">
+                            <span class="card-title">
+                                <i class="fa-solid fa-users-gear"></i> Employees
+                            </span>
+                            <span class="card-sub" id="boss-emps-sub">
+                                Online &amp; offline staff
+                            </span>
+                        </div>
+                        <div class="card-body emp-list" id="emp-list">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="boss-employee-view" style="display:none;">
+            <div class="card card-empdetail">
+                <div class="card-header empdetail-header">
+                    <div class="empdetail-head-left">
+                        <span class="card-title">
+                            <i class="fa-solid fa-id-badge"></i> Employee details
+                        </span>
+                        <span class="card-sub" id="empdetail-sub"></span>
+                    </div>
+                    <button class="btn btn-ghost" id="empdetail-back">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+                </div>
+
+                <div class="card-body empdetail-body">
+                    <div class="empdetail-info">
+                        <div class="empdetail-name" id="empdetail-name">Name</div>
+                        <div class="empdetail-line" id="empdetail-cid">CID</div>
+                        <div class="empdetail-line" id="empdetail-rank">Rank</div>
+                        <div class="empdetail-line" id="empdetail-duty">Duty</div>
+                        <div class="empdetail-offline-hint" id="empdetail-offline-hint" style="display:none;">
+                            Player must be online to manage.
+                        </div>
+                    </div>
+
+                    <div class="empdetail-grid">
+                        <div class="empdetail-card">
+                            <div class="empdetail-icon">
+                                <i class="fa-solid fa-sack-dollar"></i>
+                            </div>
+                            <div class="empdetail-title">Pay from budget</div>
+                            <div class="empdetail-desc">
+                                Send money from department budget to this officer.
+                            </div>
+                            <div class="empdetail-controls">
+                                <input id="empdetail-amount" type="number" placeholder="Amount">
+                                <button id="empdetail-pay" class="btn btn-main">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="empdetail-card">
+                            <div class="empdetail-icon">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </div>
+                            <div class="empdetail-title">Promote</div>
+                            <div class="empdetail-desc">
+                                Increase employee grade by 1 level.
+                            </div>
+                            <button id="empdetail-promote"
+                                    class="btn btn-main empdetail-fullbtn">
+                                <i class="fa-solid fa-arrow-up-right-dots"></i>
+                                Promote
+                            </button>
+                        </div>
+
+                        <div class="empdetail-card">
+                            <div class="empdetail-icon">
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </div>
+                            <div class="empdetail-title">Demote</div>
+                            <div class="empdetail-desc">
+                                Decrease employee grade by 1 level.
+                            </div>
+                            <button id="empdetail-demote"
+                                    class="btn btn-alt empdetail-fullbtn">
+                                <i class="fa-solid fa-arrow-down-long"></i>
+                                Demote
+                            </button>
+                        </div>
+
+                        <div class="empdetail-card">
+                            <div class="empdetail-icon">
+                                <i class="fa-solid fa-ranking-star"></i>
+                            </div>
+                            <div class="empdetail-title">Set exact rank</div>
+                            <div class="empdetail-desc">
+                                Choose rank directly from rank list.
+                            </div>
+                            <select id="empdetail-rank-select"></select>
+                            <div class="empdetail-controls">
+                                <button id="empdetail-open-rankpicker"
+                                        class="btn btn-alt empdetail-fullbtn">
+                                    <i class="fa-solid fa-list"></i>
+                                    Open rank list
+                                </button>
+                                <button id="empdetail-setrank"
+                                        class="btn btn-alt empdetail-fullbtn">
+                                    <i class="fa-solid fa-check"></i>
+                                    Apply rank
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="empdetail-card">
+                            <div class="empdetail-icon">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div class="empdetail-title">Toggle duty</div>
+                            <div class="empdetail-desc">
+                                Switch between on duty / off duty.
+                            </div>
+                            <button id="empdetail-duty-btn"
+                                    class="btn btn-alt empdetail-fullbtn">
+                                <i class="fa-solid fa-briefcase"></i>
+                                Toggle duty
+                            </button>
+                        </div>
+
+                        <div class="empdetail-card fire">
+                            <div class="empdetail-icon">
+                                <i class="fa-solid fa-user-xmark"></i>
+                            </div>
+                            <div class="empdetail-title">Fire employee</div>
+                            <div class="empdetail-desc">
+                                Remove this officer from the job completely.
+                            </div>
+                            <button id="empdetail-fire"
+                                    class="btn btn-alt empdetail-fullbtn">
+                                <i class="fa-solid fa-user-slash"></i>
+                                Fire
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="rank-modal" class="rank-modal" style="display:none;">
+    <div class="rank-modal-inner">
+        <div class="rank-modal-header">
+            <span class="rank-title"><i class="fa-solid fa-ranking-star"></i> Choose Rank</span>
+            <div class="rank-close" id="rank-close"><i class="fa-solid fa-xmark"></i></div>
+        </div>
+        <div class="rank-list" id="rank-list"></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
